@@ -1,0 +1,90 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A personal blog about technology, travel and life.">
+  <title>My Journal - Personal Blog</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="header">
+    <a href="index.html" class="logo">MY JOURNAL.</a>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#articles">Articles</a>
+      <a href="#about">About</a>
+      <button id="themeToggle" aria-label="Toggle dark mode">☾</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <p class="eyebrow">PERSONAL BLOG · IDEAS · STORIES</p>
+      <h1>Welcome to<br>My Journal.</h1>
+      <p class="intro">
+        A place to share thoughts, explore ideas
+        and document the world around us.
+      </p>
+      <a href="#articles" class="main-button">Explore articles →</a>
+    </section>
+
+    <section class="articles" id="articles">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">DISCOVER</p>
+          <h2>Latest Articles</h2>
+        </div>
+        <input id="searchInput" type="search"
+          placeholder="Search articles..." aria-label="Search articles">
+      </div>
+
+      <div class="article-grid" id="articleGrid">
+
+        <article class="article-card">
+          <div class="article-image image-one"></div>
+          <p class="category">TECHNOLOGY</p>
+          <h3>The Future of Artificial Intelligence</h3>
+          <p>Exploring how AI is changing the way we live and work.</p>
+          <a href="#about">Read more →</a>
+        </article>
+
+        <article class="article-card">
+          <div class="article-image image-two"></div>
+          <p class="category">TRAVEL</p>
+          <h3>Discovering New Places</h3>
+          <p>Why travelling helps us understand the world differently.</p>
+          <a href="#about">Read more →</a>
+        </article>
+
+        <article class="article-card">
+          <div class="article-image image-three"></div>
+          <p class="category">LIFESTYLE</p>
+          <h3>The Art of Slow Living</h3>
+          <p>Finding balance and enjoying the little things in life.</p>
+          <a href="#about">Read more →</a>
+        </article>
+
+      </div>
+      <p id="noResults" hidden>No articles found.</p>
+    </section>
+
+    <section class="about" id="about">
+      <p class="eyebrow">A LITTLE ABOUT THIS BLOG</p>
+      <h2>Ideas worth sharing.</h2>
+      <p>
+        My Journal is a personal space for thoughts,
+        experiences, discoveries and inspiration.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 My Journal. All rights reserved.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
