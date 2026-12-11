@@ -46,11 +46,6 @@
       margin-bottom: 25px;
     }
 
-    .article-content h2 {
-      font-size: 30px;
-      margin: 35px 0 15px;
-    }
-
     .back-link {
       color: var(--accent);
       font-size: 14px;
@@ -85,7 +80,9 @@
 
   <main class="article-page">
 
-    <a href="index.html" class="back-link">← Back to homepage</a>
+    <a href="index.html" class="back-link">
+      ← Back to homepage
+    </a>
 
     <p class="eyebrow" id="category">ARTICLE</p>
 
@@ -93,7 +90,7 @@
 
     <div class="article-meta" id="meta"></div>
 
-    <img id="cover" class="article-cover" src="" alt="Article cover">
+    <img id="cover" class="article-cover" alt="Article cover">
 
     <div class="article-content" id="content"></div>
 
@@ -107,96 +104,50 @@
     <p>© 2026 My Journal. All rights reserved.</p>
   </footer>
 
+  <!-- Load the shared article database -->
+  <script src="posts.js"></script>
+
   <script>
-    const articles = {
-
-      ai: {
-        category: "TECHNOLOGY",
-        title: "The Future of Artificial Intelligence",
-        date: "December 11, 2026",
-        author: "Admin",
-        image: "https://images.unsplash.com/photo-1677442136019-21780ecad995?w=1200",
-        paragraphs: [
-          "Artificial intelligence has become one of the most important technologies of our time. It is changing the way people work, communicate and solve problems.",
-          "From intelligent assistants to automated systems, AI is creating new opportunities across many industries.",
-          "However, technological progress also brings important questions about privacy, employment and the future of human creativity.",
-          "The future of artificial intelligence will depend not only on technological innovation, but also on how responsibly society chooses to use it."
-        ]
-      },
-
-      travel: {
-        category: "TRAVEL",
-        title: "Discovering New Places",
-        date: "December 11, 2026",
-        author: "Admin",
-        image: "https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=1200",
-        paragraphs: [
-          "Travelling allows us to discover places, cultures and ways of life that are different from our own.",
-          "Every journey offers an opportunity to learn something new. Sometimes the most memorable experiences come from unexpected encounters.",
-          "Exploring the world can also change the way we understand our own lives and priorities.",
-          "The best journeys are not always about reaching a destination. They are also about everything we experience along the way."
-        ]
-      },
-
-      lifestyle: {
-        category: "LIFESTYLE",
-        title: "The Art of Slow Living",
-        date: "December 11, 2026",
-        author: "Admin",
-        image: "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=1200",
-        paragraphs: [
-          "Modern life often encourages us to move faster, work harder and constantly pursue new goals.",
-          "Slow living is an approach that encourages people to pay more attention to their daily experiences.",
-          "It can mean enjoying a quiet morning, spending time outdoors or focusing on one task at a time.",
-          "A more balanced life does not necessarily require dramatic changes. Small daily habits can make a meaningful difference."
-        ]
-      }
-
-    };
-
     const params = new URLSearchParams(window.location.search);
     const id = params.get("id");
-    const article = articles[id];
+
+    const article = ARTICLES.find(item => item.id === id);
+
+    const title = document.getElementById("title");
+    const category = document.getElementById("category");
+    const meta = document.getElementById("meta");
+    const cover = document.getElementById("cover");
+    const content = document.getElementById("content");
 
     if (article) {
 
       document.title = article.title + " - My Journal";
 
-      document.getElementById("category").textContent =
-        article.category;
+      category.textContent = article.category;
+      title.textContent = article.title;
 
-      document.getElementById("title").textContent =
-        article.title;
-
-      document.getElementById("meta").textContent =
+      meta.textContent =
         article.author + " · " + article.date;
 
-      document.getElementById("cover").src =
-        article.image;
+      cover.src = article.image;
+      cover.alt = article.title;
 
-      document.getElementById("cover").alt =
-        article.title;
-
-      document.getElementById("content").innerHTML =
-        article.paragraphs.map(
-          paragraph => "<p>" + paragraph + "</p>"
-        ).join("");
+      article.content.forEach(paragraph => {
+        const p = document.createElement("p");
+        p.textContent = paragraph;
+        content.appendChild(p);
+      });
 
     } else {
 
-      document.getElementById("title").textContent =
-        "Article not found";
+      title.textContent = "Article not found";
+      category.textContent = "ERROR";
+      meta.textContent = "This article does not exist.";
 
-      document.getElementById("category").textContent =
-        "ERROR";
+      cover.hidden = true;
 
-      document.getElementById("meta").textContent =
-        "This article does not exist.";
-
-      document.getElementById("cover").hidden = true;
-      document.getElementById("content").textContent =
+      content.textContent =
         "Please return to the homepage and select another article.";
-
     }
   </script>
 
