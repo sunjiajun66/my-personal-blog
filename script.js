@@ -1,42 +1,35 @@
 
-// ============================
-// MY JOURNAL - Main JavaScript
-// ============================
-
-// 1. Dark Mode
-
 const themeToggle = document.getElementById("themeToggle");
 
+// Dark mode
 if (themeToggle) {
-  themeToggle.addEventListener("click", function () {
-    document.body.classList.toggle("dark");
-
-    const isDark = document.body.classList.contains("dark");
-
-    themeToggle.textContent = isDark ? "☀" : "☾";
-
-    localStorage.setItem("theme", isDark ? "dark" : "light");
-  });
-
   if (localStorage.getItem("theme") === "dark") {
     document.body.classList.add("dark");
     themeToggle.textContent = "☀";
   }
+
+  themeToggle.addEventListener("click", () => {
+    document.body.classList.toggle("dark");
+
+    const dark = document.body.classList.contains("dark");
+
+    themeToggle.textContent = dark ? "☀" : "☾";
+    localStorage.setItem("theme", dark ? "dark" : "light");
+  });
 }
 
-// 2. Load Articles
-
+// Load articles
 const articleGrid = document.getElementById("articleGrid");
 const searchInput = document.getElementById("searchInput");
 const noResults = document.getElementById("noResults");
 
 function renderArticles(keyword = "") {
-
   if (!articleGrid || typeof ARTICLES === "undefined") {
+    console.error("Article database not loaded!");
     return;
   }
 
-  const filteredArticles = ARTICLES.filter(article => {
+  const filtered = ARTICLES.filter(article => {
     const text = [
       article.title,
       article.category,
@@ -47,44 +40,50 @@ function renderArticles(keyword = "") {
     return text.includes(keyword.toLowerCase().trim());
   });
 
-  articleGrid.innerHTML = filteredArticles.map(article => `
-    <article class="article-card">
+  articleGrid.replaceChildren();
 
-      <img
-        class="article-image"
-        src="${article.image}"
-        alt="${article.title}"
-        loading="lazy"
-      >
+  filtered.forEach(article => {
+    const card = document.createElement("article");
+    card.className = "article-card";
 
-      <p class="category">${article.category}</p>
+    const image = document.createElement("img");
+    image.className = "article-image";
+    image.src = article.image;
+    image.alt = article.title;
+    image.loading = "lazy";
 
-      <h3>${article.title}</h3>
+    const category = document.createElement("p");
+    category.className = "category";
+    category.textContent = article.category;
 
-      <p>${article.summary}</p>
+    const title = document.createElement("h3");
+    title.textContent = article.title;
 
-      <a href="article.html?id=${encodeURIComponent(article.id)}">
-        Read more →
-      </a>
+    const summary = document.createElement("p");
+    summary.textContent = article.summary;
 
-    </article>
-  `).join("");
+    const link = document.createElement("a");
+    link.href = "article.html?id=" + encodeURIComponent(article.id);
+    link.textContent = "Read more →";
+
+    card.append(image, category, title, summary, link);
+    articleGrid.appendChild(card);
+  });
 
   if (noResults) {
-    noResults.hidden = filteredArticles.length !== 0;
+    noResults.hidden = filtered.length > 0;
   }
 }
 
-// 3. Search Articles
-
+// Search
 if (searchInput) {
-  searchInput.addEventListener("input", function () {
+  searchInput.addEventListener("input", () => {
     renderArticles(searchInput.value);
   });
 }
 
-// 4. Initial Loading
-
+// Initial render
 renderArticles();
 
 console.log("My Journal is ready!");
+
