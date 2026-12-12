@@ -451,11 +451,16 @@ function escapeHTML(value) {
     })[char]);
 }
 
+
 function parseArticles(source) {
     const cleaned = source
         .replace(/^\uFEFF/, "")
         .replace(/^\s*const\s+ARTICLES\s*=\s*/, "")
-        .replace(/;\s*$/, "");
+        .replace(/;\s*$/, "")
+        .replace(
+            /([{,]\s*)([A-Za-z_$][\w$]*)(\s*:)/g,
+            '$1"$2"$3'
+        );
 
     const result = JSON.parse(cleaned);
 
