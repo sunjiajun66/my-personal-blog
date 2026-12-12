@@ -29,7 +29,8 @@ function renderArticles(keyword = "") {
     return;
   }
 
-  const filtered = ARTICLES.filter(article => {
+  onst filtered = ARTICLES.filter(article => {
+    if (article.status !== "published") return false;
     const text = [
       article.title,
       article.category,
